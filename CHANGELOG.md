@@ -3,6 +3,11 @@
 Versions are calendar versions `YYYY.MM.DD.N`; tags carry no prefix. A merge
 to `main` publishes the release; see `docs/operations.md`.
 
+## Unreleased
+
+- The media player passes its MAC connection to the `DeviceInfo` constructor
+  instead of setting it by key, which Home Assistant Core 2026.12 deprecates.
+
 ## 2026.09.22.4
 
 - Per-device URL override (`url_overrides` in the entry options, edited
