@@ -57,17 +57,19 @@ difference between `dev` and the tag in this directory (`config_flow.py` and
 ## Porting core tests to the harness
 
 `tests.common`, `tests.typing`, and `tests.test_util.aiohttp` become the
-`pytest_homeassistant_custom_component` modules of the same name;
+`pytest_homeassistant` modules of the same name;
 `homeassistant.components.cast` becomes `custom_components.cast` in imports
-and patch targets; `async_load_fixture(hass, name, DOMAIN)` becomes
-`load_fixture(name)` because the harness resolves `tests/fixtures` from the
-calling test file and the async variant resolves from an executor thread;
+and patch targets; the ported tests call `load_fixture(name)` where core
+calls `async_load_fixture(hass, name, DOMAIN)`, and both read
+`tests/fixtures`, because the harness falls back to it when
+`tests/components/cast` does not exist;
 `tests.components.media_player.common` is vendored as
 `tests/media_player_common.py`; the `mock_tts_cache_dir` fixture family and
 the `media` directory that core keeps under `tests/testing_config` live in
 `tests/conftest.py` and `tests/fixtures/media`; the cloud fallback test stubs
-`homeassistant.components.cloud` in `sys.modules` because the harness does
-not install `hass-nabucasa`.
+`homeassistant.components.cloud` in `sys.modules` because importing the real
+integration pulls in `stream`, which needs `numpy`, and the test
+requirements do not install it.
 
 ## pychromecast state at fork time
 

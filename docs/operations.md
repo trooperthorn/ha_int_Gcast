@@ -89,10 +89,18 @@ WSL:
 wsl -e bash -lc 'cd /mnt/c/Users/sean.LAB/repos/ha_int_Gcast && ~/gcastvenv/bin/ruff check . && ~/gcastvenv/bin/mypy --config-file mypy.ini custom_components/cast && ~/gcastvenv/bin/python -m pytest tests -q --cov'
 ```
 
-`requirements-dev.txt` pins the harness (`pytest-homeassistant-custom-component==0.13.366`,
-which brings core 2026.9.3), `PyChromecast==14.0.10`, ruff, mypy with
-`homeassistant-stubs`, and the two packages core's `tts` imports at module
-load (`mutagen`, `ha-ffmpeg`) because the ported cast tests set `tts` up.
+`requirements-dev.txt` pins the harness (`pytest-homeassistant==2026.12.0`,
+released from core with core's version number; it pins
+`homeassistant==2026.12.0` and needs Python 3.14.2 or later),
+`PyChromecast==14.1.1`, ruff, mypy (which checks against the type
+information core ships, so there is no stubs package), the two packages
+core's `tts` imports at module load (`mutagen`, `ha-ffmpeg`) because the
+ported cast tests set `tts` up, and the two packages importing core's `dhcp`
+pulls in (`aiodhcpwatcher`, `aiodiscover`). The harness loads itself as a
+pytest plugin, and its `hass` fixture enables custom integrations by
+default. A venv that still holds `pytest-homeassistant-custom-component`
+has to be rebuilt rather than upgraded: the harness README says not to
+install the two together, because they supply overlapping fixtures.
 
 ## Releases
 

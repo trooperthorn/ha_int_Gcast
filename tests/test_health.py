@@ -14,7 +14,7 @@ from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.util import dt as dt_util
 from pychromecast.error import NotConnected, RequestFailed, RequestTimeout
 import pytest
-from pytest_homeassistant_custom_component.common import (
+from pytest_homeassistant.common import (
     async_capture_events,
     async_fire_time_changed,
 )
@@ -306,7 +306,7 @@ async def test_cast_app_play_is_tracked(hass: HomeAssistant, quick_play_mock) ->
 
 async def test_last_success_restored_after_restart(hass: HomeAssistant) -> None:
     """The last success timestamp survives a restart through restore state."""
-    from pytest_homeassistant_custom_component.common import (
+    from pytest_homeassistant.common import (
         mock_restore_cache_with_extra_data,
     )
 

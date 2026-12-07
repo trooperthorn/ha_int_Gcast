@@ -2,7 +2,7 @@
 
 ![GitHub Release](https://img.shields.io/github/v/release/trooperthorn/ha_int_Gcast?style=for-the-badge)
 ![HACS](https://img.shields.io/badge/HACS-Custom-orange.svg?style=for-the-badge)
-![Home Assistant](https://img.shields.io/badge/Home_Assistant-2026.9.0-blue.svg?style=for-the-badge)
+![Home Assistant](https://img.shields.io/badge/Home_Assistant-2026.12.0-blue.svg?style=for-the-badge)
 
 An in-house fork of the Home Assistant `cast` integration that turns TTS and
 Cast delivery failures into observable state: sensors, events, and repair

@@ -8,7 +8,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.core_config import async_process_ha_core_config
 from homeassistant.exceptions import HomeAssistantError
 import pytest
-from pytest_homeassistant_custom_component.common import (
+from pytest_homeassistant.common import (
     MockConfigEntry,
     async_mock_signal,
 )
@@ -102,7 +102,8 @@ async def test_use_cloud_url(hass: HomeAssistant) -> None:
 
     fake_cloud = ModuleType("homeassistant.components.cloud")
     fake_cloud.CloudNotAvailable = type("CloudNotAvailable", (Exception,), {})
-    fake_cloud.async_remote_ui_url = lambda hass: "https://something.nabu.casa"
+    # get_url reads the list of remote UI URLs, custom domains first.
+    fake_cloud.async_remote_ui_urls = lambda hass: ["https://something.nabu.casa"]
     with patch.dict(sys.modules, {"homeassistant.components.cloud": fake_cloud}):
         await hass.services.async_call(
             DOMAIN,

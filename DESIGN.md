@@ -307,3 +307,4 @@ and the last decision per device; active issue ids and stale candidates.
 | 2026-09-22 | The health sensors hang off the discovery signal, one pair per device, and never for dynamic groups | Creating them from the media player entity: couples two platforms |
 | 2026-09-22 | A superseded request resolves as `unknown` | `timeout`: would count as a failure and open the circuit breaker for a device that was merely asked twice |
 | 2026-09-22 | Per-device URL override rewrites in `async_play_media`, one device per options step, matched by uuid | Per-subnet rules: a group's leader moves between subnets; rewriting inside the TTS integration: outside the fork's domain |
+| 2026-12-07 | Drop `homeassistant-stubs`; mypy reads the type information core ships (`py.typed`) | Keeping the pin: the final release, 2026.10.0, is deprecated and contains no stubs, so it only added a package for Dependabot to bump with core |
