@@ -110,6 +110,11 @@ class CastHealthSensor(SensorEntity):
             async_dispatcher_connect(self.hass, SIGNAL_HEALTH_UPDATED, _updated)
         )
 
+    @callback
+    def async_entity_id_changed(self, old_entity_id: str) -> None:
+        """Change the entity_id in place; the subscription is keyed on the uuid."""
+        super().async_entity_id_changed(old_entity_id)
+
 
 class CastOutcomeSensor(CastHealthSensor):
     """The outcome of the last delivery attempt to a device."""
@@ -172,6 +177,16 @@ class CastLastSuccessSensor(CastHealthSensor, RestoreSensor):
         elif last and isinstance(last.native_value, datetime):
             self.health.last_success = last.native_value
 
+    @callback
+    def async_entity_id_changed(self, old_entity_id: str) -> None:
+        """Change the entity_id in place; core moves the restore state with it.
+
+        The inherited hook does not cover this class's own async_added_to_hass:
+        core only counts a hook on the class that defines the method, or on a
+        subclass of it.
+        """
+        super().async_entity_id_changed(old_entity_id)
+
     @property
     def native_value(self) -> datetime | None:
         """Return the last success timestamp."""
@@ -215,6 +230,11 @@ class CastGroupLeaderSensor(SensorEntity):
         self.async_on_remove(
             async_dispatcher_connect(self.hass, SIGNAL_TOPOLOGY_UPDATED, _updated)
         )
+
+    @callback
+    def async_entity_id_changed(self, old_entity_id: str) -> None:
+        """Change the entity_id in place; the subscription is keyed on the uuid."""
+        super().async_entity_id_changed(old_entity_id)
 
     @property
     def native_value(self) -> str | None:

@@ -22,6 +22,13 @@ to `main` publishes the release; see `docs/operations.md`.
   file under Python 3.14 and still exited 0, so the job scanned nothing.
 - The cloud URL test fakes `async_remote_ui_urls`, the list of remote UI
   URLs that `get_url` reads in core 2026.12.0.
+- Renaming the entity_id of a cast media player or of one of the fork's
+  sensors now happens in place. Until 2027.11 core removes and re-adds an
+  entity of a custom integration whose class does not implement
+  `async_entity_id_changed`. For the media player that disconnected the
+  Chromecast, left it unavailable until it reconnected, and dropped its
+  uuid from the set discovery checks, so the next unload logged a
+  `KeyError` while removing the entity.
 
 ## 2026.09.22.4
 
@@ -176,3 +183,7 @@ where to look:
 - `strings.json`: `entity` block, `options` health section, and the
   `request_watchdog` and `probe_watchdog` exceptions.
 - Import order follows this repository's ruff configuration.
+- `media_player.py`: `async_entity_id_changed` on `CastMediaPlayerEntity`,
+  which re-keys the log prefix and the ledger record. Core cast has no such
+  hook because core changes the entity_id of its own integrations'
+  entities in place.
