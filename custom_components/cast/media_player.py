@@ -369,14 +369,16 @@ class CastMediaPlayerEntity(CastDevice, MediaPlayerEntity):
         self._probe_unregister: CALLBACK_TYPE | None = None
         self._request_source = "play_media"
         self._attr_unique_id = str(cast_info.uuid)
+        connections: set[tuple[str, str]] = set()
+        if (mac := async_resolve_mac(hass, cast_info.cast_info.host)) is not None:
+            connections.add((CONNECTION_NETWORK_MAC, mac))
         self._attr_device_info = DeviceInfo(
+            connections=connections,
             identifiers={(DOMAIN, str(cast_info.uuid).replace("-", ""))},
             manufacturer=str(cast_info.cast_info.manufacturer),
             model=cast_info.cast_info.model_name,
             name=str(cast_info.friendly_name),
         )
-        if (mac := async_resolve_mac(hass, cast_info.cast_info.host)) is not None:
-            self._attr_device_info["connections"] = {(CONNECTION_NETWORK_MAC, mac)}
 
         if cast_info.cast_info.cast_type in [
             pychromecast.const.CAST_TYPE_AUDIO,

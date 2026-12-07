@@ -10,6 +10,7 @@ from homeassistant.const import STATE_UNAVAILABLE
 from homeassistant.core import HomeAssistant, State
 from homeassistant.core_config import async_process_ha_core_config
 from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.util import dt as dt_util
 from pychromecast.error import NotConnected, RequestFailed, RequestTimeout
 import pytest
@@ -350,9 +351,12 @@ async def test_health_sensor_device_record_matches_media_player(hass: HomeAssist
     assert not entry
     info = get_fake_chromecast_info()
     sensor = CastOutcomeSensor(MagicMock(), info)
-    assert sensor.device_info["name"] == "Speaker"
-    assert sensor.device_info["manufacturer"] == "Nabu Casa"
-    assert sensor.device_info["model"] == "Chromecast"
+    assert sensor.device_info == DeviceInfo(
+        identifiers={("cast", str(info.uuid).replace("-", ""))},
+        manufacturer="Nabu Casa",
+        model="Chromecast",
+        name="Speaker",
+    )
     assert sensor.unique_id == f"{info.uuid}_tts_outcome"
 
 
