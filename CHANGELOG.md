@@ -29,6 +29,15 @@ to `main` publishes the release; see `docs/operations.md`.
   Chromecast, left it unavailable until it reconnected, and dropped its
   uuid from the set discovery checks, so the next unload logged a
   `KeyError` while removing the entity.
+- The manifest declares `categories` (`media_entertainment.tv_streaming`,
+  `media_entertainment.speakers_audio`) and `connectivity` (`network`), the
+  values in core cast's 2026.12.0 manifest.
+- The README keeps its badges and install steps off the Marketplace page
+  with `ha-marketplace:exclude` markers. The install steps in the README
+  and `docs/operations.md` use the Marketplace, which replaces HACS from
+  Home Assistant 2026.11; Home Assistant blocks the HACS integration from
+  that release on.
+- HACS validation no longer skips the `license` check off `main`.
 
 ## 2026.09.22.4
 

@@ -4,10 +4,16 @@ Configuration options, runtime knobs, logging, and the release procedure.
 
 ## Installation
 
-1. Add `https://github.com/trooperthorn/ha_int_Gcast` to HACS as a custom
-   repository of type Integration and download it. HACS installs
+1. Open the repository in the Marketplace (Settings, Marketplace) with the
+   `marketplace_repository` link in the README; it needs Home Assistant
+   2026.12.0 or later. The Marketplace adds it as a custom repository,
+   which needs a GitHub connection, and asks you to confirm that it
+   replaces the built-in Google Cast integration. It installs
    `custom_components/cast`, which Home Assistant loads instead of the
-   built-in cast integration. Restart Home Assistant.
+   built-in cast integration. When Home Assistant has already loaded the
+   built-in one, a repair asks for a restart. A copy installed through
+   HACS carries over: on its first start the Marketplace takes over the
+   HACS installation.
 2. The existing Google Cast config entry keeps working; no re-setup is
    needed. New installs go through the same discovery flow as core.
 3. Pin the internal URL to an address (Settings, System, Network, Home
@@ -15,9 +21,10 @@ Configuration options, runtime knobs, logging, and the release procedure.
    leaves `subnet_mismatch` unknown and a multi-adapter host on Automatic
    raises a repair issue.
 
-To return to core cast, remove the integration in HACS (or delete
-`custom_components/cast`) and restart. Entities, devices, and automations
-are unchanged; the health sensors become unavailable and can be deleted.
+To return to core cast, remove the integration in the Marketplace (or
+delete `custom_components/cast`) and restart. Entities, devices, and
+automations are unchanged; the health sensors become unavailable and can be
+deleted.
 
 ## Options (Settings, Devices and services, Google Cast, Configure)
 
