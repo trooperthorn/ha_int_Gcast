@@ -8,6 +8,7 @@ One line per document stating what it owns, so a fact has one home.
 | [../DESIGN.md](../DESIGN.md) | Entity model, outcome vocabulary, evidence rules, threading, watchdogs, probing policy, topology, repairs, decisions |
 | [../RESEARCH.md](../RESEARCH.md) | Every upstream and library fact the design relies on, with the source read and the date |
 | [../UPSTREAM.md](../UPSTREAM.md) | Fork point, inherited versus owned files, sync cadence and procedure, the test porting recipe |
+| [../NOTICE.md](../NOTICE.md) | Upstream sources, their licences, and the files derived from them; LICENSE holds the Apache License 2.0 text |
 | [../THREAT-MODEL.md](../THREAT-MODEL.md) | Trust boundaries, who can do what to whom, advisory findings, the tests that prove each property |
 | [../unverified.md](../unverified.md) | Claims not read from a primary source, with the command that checks each |
 | [../CHANGELOG.md](../CHANGELOG.md) | Per-release changes and the running list of edits to inherited files |

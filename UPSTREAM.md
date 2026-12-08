@@ -28,9 +28,11 @@ difference between `dev` and the tag in this directory (`config_flow.py` and
 
 | File | Status |
 | --- | --- |
-| `__init__.py`, `config_flow.py`, `const.py`, `discovery.py`, `helpers.py`, `home_assistant_cast.py`, `media_player.py`, `services.yaml`, `icons.json`, `strings.json` | Inherited. Edited only where a work package needs a hook; every edit is listed in `CHANGELOG.md` under "Divergence from upstream". |
+| `__init__.py`, `config_flow.py`, `const.py`, `discovery.py`, `helpers.py`, `home_assistant_cast.py`, `media_player.py`, `services.yaml`, `icons.json`, `strings.json` | Inherited. The Python files and `services.yaml` carry a header naming the upstream file and the Apache License 2.0, and NOTICE.md records the modified JSON files. Edits are summarized in `CHANGELOG.md` under "Divergence from upstream" and recorded in full in the git history. |
 | `manifest.json` | Inherited keys preserved; `codeowners`, `documentation`, `issue_tracker`, and `version` are ours. |
-| `health.py`, `coordinator.py`, `sensor.py`, `diagnostics.py`, `repairs.py`, `topology.py`, `probe.py`, `quality_scale.yaml`, `translations/` | Ours. |
+| `health.py`, `coordinator.py`, `sensor.py`, `diagnostics.py`, `repairs.py`, `topology.py`, `probe.py`, `issues.py`, `mac.py`, `services.py`, `urls.py`, `quality_scale.yaml` | Ours. |
+| `translations/en.json` | The modified `strings.json` with its key references resolved, so it holds inherited strings and ours. |
+| `LICENSE`, `NOTICE.md`, `brand/` | Ours. `LICENSE` and `NOTICE.md` are byte copies of the root files so they ship in `cast.zip`; the brand images are carved out of the licence in NOTICE.md. |
 | `tests/` | Core's tests ported to the harness (recipe below) plus our own. |
 
 ## Sync cadence and procedure
@@ -43,7 +45,9 @@ difference between `dev` and the tag in this directory (`config_flow.py` and
    gh api "repos/home-assistant/core/contents/homeassistant/components/cast?ref=<tag>" --jq '.[] | "\(.sha) \(.name)"'
    ```
 
-   and compare the blob hashes with `git hash-object` on the local copies.
+   and compare those blob hashes with the same listing at the fork-point tag.
+   The local copies carry provenance headers and fork edits, so their hashes
+   never match upstream.
 2. For each changed inherited file, apply the upstream diff on a branch,
    rerun the full gate, and record the reconciliation in `CHANGELOG.md` with
    the upstream commit. If an upstream change conflicts with a fork hook,
