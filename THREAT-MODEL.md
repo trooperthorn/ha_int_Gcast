@@ -33,7 +33,7 @@ change; they are recorded so nobody mistakes them for oversights.
 | The same host | Answer on 8009 with crafted media status messages | Can drive the outcome sensor for its own entity to any value, including `ok`, and fire events | Outcomes are per device; a rogue device cannot change another device's outcome because the ledger keys on the entity's own socket. The `media_session_id` rule prevents a replayed old status from confirming a new request. Advisory. |
 | The same host | Answer `eureka_info` with `dynamic_groups` | Marks a uuid as a dynamic group, suppressing its entity | Inherited from core cast. Advisory. |
 | Any client that can reach the Home Assistant HTTP port | Fetch `/api/cast/probe/<token>.wav` by guessing the token | Downloads a quarter second of silence | Token is 16 random bytes per start, compared in constant time; the payload has no value. Not a finding. |
-| Any client that can reach the HTTP port | Hammer the probe view | Serves 2 KB responses from memory | No disk, no template, no state; bounded by the aiohttp server as any other view. Not a finding. |
+| Any client that can reach the HTTP port | Hammer the probe view | Serves 2 KB responses from memory | No disk, no template, no state; bounded by the aiohttp server as any other view. A token with non-ASCII characters gets the same 404 as any other wrong token, so a client cannot turn each request into a 500 and a logged traceback. Not a finding. |
 | A device that never answers (pychromecast #1247) | Hold an executor thread | One executor slot per wedged call until the library gives up (`quick_play` 30 s, connection timeouts) | Every call runs behind an `asyncio.timeout`; the probe circuit breaker stops repeats; playback requests are user-initiated. Residual: a device that wedges every `quick_play` costs one executor slot per user request for up to 30 s each. Advisory. |
 | A Home Assistant user with automation rights | Call `cast.announce` with a template | Renders in the server template sandbox, exactly as `tts.speak` data would have | Same trust as any template-accepting action. Not a finding. |
 | A Home Assistant admin | Submit the stale device repair | Deletes a device registry entry | Requires confirmation; the entry is recreated on next discovery if the device still exists. Not a finding. |
@@ -73,5 +73,6 @@ change; they are recorded so nobody mistakes them for oversights.
 | A wedged device does not stall the refresh or its peers | `test_hung_device_does_not_block_others` |
 | Repeated wedges stop being probed | `test_circuit_breaker_opens`, `test_circuit_backoff_grows_and_caps` |
 | The probe view serves only the current token | `test_probe_view_serves_silence` |
+| A non-ASCII probe token gets 404 and logs no error | `test_probe_view_rejects_non_ascii_token` |
 | Diagnostics redact the external URL and user id | `test_diagnostics_answer_is_tts_working` |
 | Device removal needs confirmation and an existing issue | `test_stale_device_issue_and_fix_flow` |
