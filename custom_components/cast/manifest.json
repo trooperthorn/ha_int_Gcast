@@ -34,7 +34,7 @@
     "PyChromecast>=14.0.10"
   ],
   "single_config_entry": true,
-  "version": "2026.12.08.1",
+  "version": "2026.12.08.2",
   "zeroconf": [
     "_googlecast._tcp.local."
   ]
