@@ -1,3 +1,6 @@
+# Derived from homeassistant/components/cast/__init__.py in Home Assistant Core
+# release 2026.9.2 (https://github.com/home-assistant/core), licensed under the
+# Apache License 2.0. This file was modified in this repository; see NOTICE.md.
 """Component to embed Google Cast."""
 
 from dataclasses import dataclass, field

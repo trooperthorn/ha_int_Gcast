@@ -1,3 +1,7 @@
+# Derived from tests/components/cast/test_home_assistant_cast.py in Home
+# Assistant Core release 2026.9.2 (https://github.com/home-assistant/core),
+# licensed under the Apache License 2.0. This file was modified in this
+# repository; see NOTICE.md.
 """Test Home Assistant Cast."""
 
 import sys
