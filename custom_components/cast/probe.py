@@ -49,8 +49,21 @@ class CastProbeView(HomeAssistantView):
         self._hass = hass
 
     async def get(self, request: web.Request, token: str) -> web.Response:
-        """Return the clip when the token matches."""
-        if not secrets.compare_digest(token, self._hass.data.get(DATA_PROBE_TOKEN, "")):
+        """Return the clip when the token matches.
+
+        The token is taken from the path of an unauthenticated request, so
+        the client chooses every character of it. secrets.compare_digest
+        raises TypeError for a str holding a non-ASCII character, which
+        aiohttp turns into a 500 response and a logged traceback. The issued
+        token is always ASCII, so a non-ASCII token is answered with 404
+        before it is encoded (a lone surrogate would make encode() raise) or
+        compared. The ASCII case compares bytes, which compare_digest accepts
+        for any content, so the comparison stays constant time.
+        """
+        expected = self._hass.data.get(DATA_PROBE_TOKEN, "")
+        if not token.isascii() or not secrets.compare_digest(
+            token.encode(), expected.encode()
+        ):
             return web.Response(status=HTTPStatus.NOT_FOUND)
         return web.Response(
             body=SILENT_CLIP,

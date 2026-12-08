@@ -7,6 +7,10 @@ to `main` publishes the release; see `docs/operations.md`.
 
 - The media player passes its MAC connection to the `DeviceInfo` constructor
   instead of setting it by key, which Home Assistant Core 2026.12 deprecates.
+- The probe view answers a token containing non-ASCII characters (for example
+  `/api/cast/probe/%C3%A9.wav`) with 404. It used to raise `TypeError` from
+  `secrets.compare_digest`, so any client that could reach the HTTP port got
+  a 500 and wrote a traceback to the Home Assistant log with every request.
 
 ## 2026.09.22.4
 
