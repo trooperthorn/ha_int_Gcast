@@ -171,7 +171,9 @@ class RepairManager:
         self, entity_id: str, template: str, error: str, *, resolved: bool = False
     ) -> str:
         """Raise or clear a template error issue keyed on the template text."""
-        digest = hashlib.sha1(template.encode()).hexdigest()[:12]
+        # The digest only names the repair issue for this template; it is not a
+        # security control, and the value is unchanged so existing issues match.
+        digest = hashlib.sha1(template.encode(), usedforsecurity=False).hexdigest()[:12]
         issue_id = f"{ISSUE_TEMPLATE_ERROR}.{digest}"
         if resolved:
             self._delete(issue_id)

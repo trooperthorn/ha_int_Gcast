@@ -5,6 +5,15 @@ to `main` publishes the release; see `docs/operations.md`.
 
 ## Unreleased
 
+- The project is relicensed from MIT to the Apache License 2.0, the licence
+  of the Home Assistant Core code it is derived from. Releases up to and
+  including 2026.12.07.1 shipped under the MIT LICENSE; the Apache License
+  2.0 applies from the next release onward. NOTICE.md names the upstream
+  sources and the brand image carve-out. Modified upstream Python and YAML
+  files carry a header saying that they were changed, and NOTICE.md records
+  the modified JSON files. LICENSE and NOTICE.md are also kept in
+  `custom_components/cast/`, so the release archive now includes them, and a
+  test keeps those copies identical to the root files.
 - The media player passes its MAC connection to the `DeviceInfo` constructor
   instead of setting it by key, which Home Assistant Core 2026.12 deprecates.
 - Development and CI run on Home Assistant Core 2026.12.0 with
@@ -38,6 +47,10 @@ to `main` publishes the release; see `docs/operations.md`.
   Home Assistant 2026.11; Home Assistant blocks the HACS integration from
   that release on.
 - HACS validation no longer skips the `license` check off `main`.
+- The probe view answers a token containing non-ASCII characters (for example
+  `/api/cast/probe/%C3%A9.wav`) with 404. It used to raise `TypeError` from
+  `secrets.compare_digest`, so any client that could reach the HTTP port got
+  a 500 and wrote a traceback to the Home Assistant log with every request.
 
 ## 2026.09.22.4
 
@@ -179,7 +192,8 @@ where to look:
 - `const.py`: fork constants appended.
 - `discovery.py`: type annotations, ledger identity update on discovery,
   `stop_internal_discovery`.
-- `helpers.py`: type annotations only.
+- `helpers.py`: type annotations, three `# noqa: SLF001` comments removed, and
+  `HaZeroconf` imported from `homeassistant.components.zeroconf.models`.
 - `media_player.py`: type annotations, no-op callback stubs on `CastDevice`,
   the `_ledger` property, ledger calls in `new_media_status` and
   `load_media_failed`, `_async_quick_play_tracked` replacing the two direct
@@ -192,6 +206,18 @@ where to look:
 - `strings.json`: `entity` block, `options` health section, and the
   `request_watchdog` and `probe_watchdog` exceptions.
 - Import order follows this repository's ruff configuration.
+- `services.yaml`: the `announce` action is appended after `show_lovelace_view`.
+- `icons.json`: an icon for the `announce` action and an `entity` block with
+  the sensor icons.
+- `config_flow.py` and `home_assistant_cast.py`: `voluptuous` is replaced by
+  `probatio`, as core 2026.10.0 does.
+- `__init__.py` and `media_player.py`: `media_player` names are imported from
+  the submodules that define them (`browse_media`, `const`, `errors`).
+- `media_player.py`: the `api_error` type parameters are renamed, browse media
+  extends children with `result.children or []`, and the MAC connection is
+  passed to the `DeviceInfo` constructor.
+- Each inherited Python and YAML file carries a provenance header naming its
+  upstream file and the Apache License 2.0.
 - `media_player.py`: `async_entity_id_changed` on `CastMediaPlayerEntity`,
   which re-keys the log prefix and the ledger record. Core cast has no such
   hook because core changes the entity_id of its own integrations'

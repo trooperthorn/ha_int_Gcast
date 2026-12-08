@@ -1,3 +1,7 @@
+# Derived from homeassistant/components/cast/home_assistant_cast.py in Home
+# Assistant Core release 2026.9.2 (https://github.com/home-assistant/core),
+# licensed under the Apache License 2.0. This file was modified in this
+# repository; see NOTICE.md.
 """Home Assistant Cast integration for Cast."""
 
 from typing import TYPE_CHECKING

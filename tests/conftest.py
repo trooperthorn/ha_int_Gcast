@@ -1,3 +1,8 @@
+# Derived from tests/components/cast/conftest.py in Home Assistant Core release
+# 2026.9.2 (https://github.com/home-assistant/core), licensed under the Apache
+# License 2.0. The TTS cache fixtures are adapted from
+# tests/components/tts/common.py and tests/components/conftest.py of the same
+# release. This file was modified in this repository; see NOTICE.md.
 """Test fixtures for the cast integration."""
 
 from pathlib import Path
