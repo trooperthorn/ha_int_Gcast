@@ -109,14 +109,6 @@ def cast_mock(
     pychromecast.IGNORE_CEC = list(ignore_cec_orig)
 
 
-pytest_plugins = "pytest_homeassistant_custom_component"
-
-
-@pytest.fixture(autouse=True)
-def auto_enable_custom_integrations(enable_custom_integrations: None) -> None:
-    """Load the custom integration for every test."""
-
-
 @pytest.fixture(name="mock_tts_get_cache_files")
 def mock_tts_get_cache_files_fixture():
     """Mock the list TTS cache function."""

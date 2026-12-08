@@ -11,10 +11,17 @@
     "tts",
     "zeroconf"
   ],
+  "categories": [
+    "media_entertainment.tv_streaming",
+    "media_entertainment.speakers_audio"
+  ],
   "codeowners": [
     "@trooperthorn"
   ],
   "config_flow": true,
+  "connectivity": [
+    "network"
+  ],
   "documentation": "https://github.com/trooperthorn/ha_int_Gcast",
   "integration_type": "hub",
   "iot_class": "local_polling",

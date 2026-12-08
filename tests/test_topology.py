@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, patch
 
 from homeassistant.core import HomeAssistant
 from homeassistant.core_config import async_process_ha_core_config
+from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers.dispatcher import async_dispatcher_connect
 import pychromecast
 from pychromecast.const import CAST_TYPE_GROUP
 import pytest
@@ -98,6 +100,47 @@ async def test_group_leader_sensor_and_subnets(
     diag = topology.as_dict()
     assert diag["home_networks"] == ["10.10.10.0/24"]
     assert diag["groups"][0]["name"] == "Dos"
+
+
+@pytest.mark.usefixtures("mock_network")
+async def test_leader_sensor_entity_id_change_in_place(
+    hass: HomeAssistant, mz_mock
+) -> None:
+    """A renamed leader sensor keeps its subscription and follows the leader."""
+    await async_process_ha_core_config(hass, {"internal_url": "http://10.10.10.10:8123"})
+    member_a = get_fake_chromecast_info(host="10.10.10.20", uuid=FakeUUID)
+    member_b = get_fake_chromecast_info(host="10.10.30.5", uuid=FakeUUID2)
+    mz_mock.get_multizone_memberships.side_effect = lambda uuid: (
+        [str(FakeGroupUUID)] if uuid in (FakeUUID, FakeUUID2) else []
+    )
+    _, discover = await async_setup_media_player_cast(hass, member_a, wanted_uuids=[])
+    discover("service-b", member_b)
+    discover("service-group", _group_info("10.10.10.20"))
+    await hass.async_block_till_done()
+    topology = hass.config_entries.async_entries(DOMAIN)[0].runtime_data.topology
+    await topology.async_refresh()
+    await hass.async_block_till_done()
+    assert hass.states.get(LEADER).state == "10.10.10.20"
+
+    renamed = "sensor.dos_group_leader"
+    with patch(
+        "custom_components.cast.sensor.async_dispatcher_connect",
+        wraps=async_dispatcher_connect,
+    ) as connect:
+        er.async_get(hass).async_update_entity(LEADER, new_entity_id=renamed)
+        await hass.async_block_till_done()
+
+    # A re-add would have subscribed again from async_added_to_hass.
+    connect.assert_not_called()
+    assert hass.states.get(LEADER) is None
+    assert hass.states.get(renamed).state == "10.10.10.20"
+
+    discover("service-group", _group_info("10.10.30.5", port=41000))
+    await hass.async_block_till_done()
+    await topology.async_refresh()
+    await hass.async_block_till_done()
+    assert hass.states.get(renamed).state == "10.10.30.5"
+    assert hass.states.get(renamed).attributes["advertised_port"] == 41000
 
 
 @pytest.mark.usefixtures("mock_network")

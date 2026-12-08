@@ -16,6 +16,37 @@ to `main` publishes the release; see `docs/operations.md`.
   test keeps those copies identical to the root files.
 - The media player passes its MAC connection to the `DeviceInfo` constructor
   instead of setting it by key, which Home Assistant Core 2026.12 deprecates.
+- Development and CI run on Home Assistant Core 2026.12.0 with
+  `pytest-homeassistant` 2026.12.0, the harness core now publishes under its
+  own version number. It replaces `pytest-homeassistant-custom-component`,
+  whose last release (0.13.375) pins core 2026.10.4. CI fails unless both
+  packages are at 2026.12.0 and Python is 3.14.2 or later, which core
+  2026.12 requires.
+- `homeassistant-stubs` is no longer a dev requirement: its final release,
+  2026.10.0, is deprecated and contains no stubs, so mypy already read the
+  type information core ships.
+- The minimum Home Assistant version in `hacs.json` and the README badge is
+  2026.12.0.
+- The Security workflow installs bandit 1.9.4. Bandit 1.8.6 failed on every
+  file under Python 3.14 and still exited 0, so the job scanned nothing.
+- The cloud URL test fakes `async_remote_ui_urls`, the list of remote UI
+  URLs that `get_url` reads in core 2026.12.0.
+- Renaming the entity_id of a cast media player or of one of the fork's
+  sensors now happens in place. Until 2027.11 core removes and re-adds an
+  entity of a custom integration whose class does not implement
+  `async_entity_id_changed`. For the media player that disconnected the
+  Chromecast, left it unavailable until it reconnected, and dropped its
+  uuid from the set discovery checks, so the next unload logged a
+  `KeyError` while removing the entity.
+- The manifest declares `categories` (`media_entertainment.tv_streaming`,
+  `media_entertainment.speakers_audio`) and `connectivity` (`network`), the
+  values in core cast's 2026.12.0 manifest.
+- The README keeps its badges and install steps off the Marketplace page
+  with `ha-marketplace:exclude` markers. The install steps in the README
+  and `docs/operations.md` use the Marketplace, which replaces HACS from
+  Home Assistant 2026.11; Home Assistant blocks the HACS integration from
+  that release on.
+- HACS validation no longer skips the `license` check off `main`.
 - The probe view answers a token containing non-ASCII characters (for example
   `/api/cast/probe/%C3%A9.wav`) with 404. It used to raise `TypeError` from
   `secrets.compare_digest`, so any client that could reach the HTTP port got
@@ -187,3 +218,7 @@ where to look:
   passed to the `DeviceInfo` constructor.
 - Each inherited Python and YAML file carries a provenance header naming its
   upstream file and the Apache License 2.0.
+- `media_player.py`: `async_entity_id_changed` on `CastMediaPlayerEntity`,
+  which re-keys the log prefix and the ledger record. Core cast has no such
+  hook because core changes the entity_id of its own integrations'
+  entities in place.

@@ -422,6 +422,22 @@ class CastMediaPlayerEntity(CastDevice, MediaPlayerEntity):
             self._probe_unregister()
             self._probe_unregister = None
 
+    @callback
+    @override
+    def async_entity_id_changed(self, old_entity_id: str) -> None:
+        """Follow an entity_id change in place instead of reconnecting.
+
+        Without this hook core removes and re-adds the entity, which
+        disconnects the Chromecast. The listeners and the probe target are
+        keyed on the device uuid; only the log prefix and the ledger record,
+        which events, repairs, and diagnostics read, carry the entity_id.
+        """
+        super().async_entity_id_changed(old_entity_id)
+        self._name = self.entity_id
+        self._ledger.async_update_identity(
+            self._cast_info.uuid, entity_id=self.entity_id
+        )
+
     # ========== Monitored announce ==========
     async def async_announce(
         self,

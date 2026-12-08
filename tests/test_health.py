@@ -10,11 +10,13 @@ from homeassistant.const import STATE_UNAVAILABLE
 from homeassistant.core import HomeAssistant, State
 from homeassistant.core_config import async_process_ha_core_config
 from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.device_registry import DeviceInfo
+from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.util import dt as dt_util
 from pychromecast.error import NotConnected, RequestFailed, RequestTimeout
 import pytest
-from pytest_homeassistant_custom_component.common import (
+from pytest_homeassistant.common import (
     async_capture_events,
     async_fire_time_changed,
 )
@@ -306,7 +308,7 @@ async def test_cast_app_play_is_tracked(hass: HomeAssistant, quick_play_mock) ->
 
 async def test_last_success_restored_after_restart(hass: HomeAssistant) -> None:
     """The last success timestamp survives a restart through restore state."""
-    from pytest_homeassistant_custom_component.common import (
+    from pytest_homeassistant.common import (
         mock_restore_cache_with_extra_data,
     )
 
@@ -383,3 +385,77 @@ async def test_request_failed_while_connected_is_a_rejection(
     with pytest.raises(HomeAssistantError):
         await _play(hass)
     assert "answered the request with a failure" in hass.states.get(OUTCOME).attributes["error"]
+
+
+async def test_media_player_entity_id_change_keeps_the_connection(
+    hass: HomeAssistant, caplog: pytest.LogCaptureFixture
+) -> None:
+    """Renaming the media player re-keys the ledger instead of reconnecting.
+
+    Without async_entity_id_changed, core removes and re-adds a custom
+    integration's entity on an entity_id change: the Chromecast disconnects,
+    the entity is unavailable until it reconnects, and its uuid leaves the
+    set discovery checks, so the next unload logs a KeyError while removing
+    the entity.
+    """
+    chromecast, media_status_cb = await _setup(hass)
+    renamed = "media_player.lounge"
+    state_before = hass.states.get(ENTITY_ID).state
+    events = async_capture_events(hass, EVENT_DELIVERY_RESULT)
+
+    er.async_get(hass).async_update_entity(ENTITY_ID, new_entity_id=renamed)
+    await hass.async_block_till_done()
+
+    chromecast.disconnect.assert_not_called()
+    assert hass.states.get(ENTITY_ID) is None
+    assert hass.states.get(renamed).state == state_before
+    runtime_data = hass.config_entries.async_entries("cast")[0].runtime_data
+    uuid = get_fake_chromecast_info().uuid
+    assert uuid in runtime_data.added_cast_devices
+    assert runtime_data.ledger.device(uuid).entity_id == renamed
+
+    await common.async_play_media(hass, "audio", MEDIA_URL, renamed)
+    await hass.async_block_till_done()
+    media_status_cb(_status(player_state="IDLE", idle_reason="ERROR", player_is_idle=True))
+    await hass.async_block_till_done()
+
+    assert hass.states.get(OUTCOME).state == DeliveryOutcome.FETCH_FAILED
+    assert [event.data["entity_id"] for event in events] == [renamed]
+
+    entry = hass.config_entries.async_entries("cast")[0]
+    assert await hass.config_entries.async_unload(entry.entry_id)
+    await hass.async_block_till_done()
+    assert "Error while removing entity" not in caplog.text
+
+
+async def test_health_sensor_entity_id_change_in_place(hass: HomeAssistant) -> None:
+    """Renamed health sensors keep their subscription and their values."""
+    _, media_status_cb = await _setup(hass)
+    await _play(hass)
+    media_status_cb(_status(player_state="BUFFERING", media_session_id=7))
+    await hass.async_block_till_done()
+    last_success = hass.states.get(LAST_SUCCESS).state
+    assert last_success != "unknown"
+
+    registry = er.async_get(hass)
+    with patch(
+        "custom_components.cast.sensor.async_dispatcher_connect",
+        wraps=async_dispatcher_connect,
+    ) as connect:
+        registry.async_update_entity(OUTCOME, new_entity_id="sensor.lounge_outcome")
+        registry.async_update_entity(
+            LAST_SUCCESS, new_entity_id="sensor.lounge_last_success"
+        )
+        await hass.async_block_till_done()
+
+    # A re-add would have subscribed again from async_added_to_hass.
+    connect.assert_not_called()
+    assert hass.states.get(OUTCOME) is None
+    assert hass.states.get(LAST_SUCCESS) is None
+    assert hass.states.get("sensor.lounge_last_success").state == last_success
+
+    await _play(hass)
+    media_status_cb(_status(player_state="IDLE", idle_reason="ERROR", player_is_idle=True))
+    await hass.async_block_till_done()
+    assert hass.states.get("sensor.lounge_outcome").state == DeliveryOutcome.FETCH_FAILED
+    assert hass.states.get("sensor.lounge_last_success").state == last_success

@@ -1,8 +1,10 @@
 # Google Cast for Home Assistant, delivery health fork
 
+<!-- ha-marketplace:exclude-start -->
 ![GitHub Release](https://img.shields.io/github/v/release/trooperthorn/ha_int_Gcast?style=for-the-badge)
 ![HACS](https://img.shields.io/badge/HACS-Custom-orange.svg?style=for-the-badge)
-![Home Assistant](https://img.shields.io/badge/Home_Assistant-2026.9.0-blue.svg?style=for-the-badge)
+![Home Assistant](https://img.shields.io/badge/Home_Assistant-2026.12.0-blue.svg?style=for-the-badge)
+<!-- ha-marketplace:exclude-end -->
 
 An in-house fork of the Home Assistant `cast` integration that turns TTS and
 Cast delivery failures into observable state: sensors, events, and repair
@@ -57,11 +59,24 @@ verdict where automations and people can see it.
 
 ## Install
 
-Add this repository to HACS as a custom Integration repository, download,
-restart. The existing Google Cast entry keeps working. Details, options, and
-the release verification steps are in [docs/operations.md](docs/operations.md).
-When something is not heard, start at
-[docs/troubleshooting.md](docs/troubleshooting.md).
+<!-- ha-marketplace:exclude-start -->
+This fork needs Home Assistant 2026.12.0 or later. Install it from the
+Marketplace, which is built into Home Assistant since 2026.11 and replaces
+HACS:
+
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=trooperthorn&repository=ha_int_Gcast&category=integration)
+
+The badge opens this repository in the Marketplace of your own Home
+Assistant. The Marketplace offers to add it as a custom repository, which
+needs a GitHub connection, and asks you to confirm that it replaces the
+built-in Google Cast integration. When Home Assistant has already loaded
+the built-in integration, a repair asks for a restart after the install.
+The existing Google Cast entry keeps working.
+<!-- ha-marketplace:exclude-end -->
+
+Details, options, and the release verification steps are in
+[docs/operations.md](docs/operations.md). When something is not heard,
+start at [docs/troubleshooting.md](docs/troubleshooting.md).
 
 ## Where to read more
 

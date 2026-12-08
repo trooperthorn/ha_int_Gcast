@@ -16,9 +16,8 @@ updates:
       interval: weekly
     open-pull-requests-limit: 5
     groups:
-      # The harness and the stubs each pin core exactly; split bumps cannot resolve.
+      # pytest-homeassistant pins homeassistant exactly; split bumps cannot resolve.
       home-assistant:
         patterns:
           - "homeassistant"
-          - "homeassistant-stubs"
-          - "pytest-homeassistant-custom-component"
+          - "pytest-homeassistant"

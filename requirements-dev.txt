@@ -1,12 +1,12 @@
 # Linting and formatting
 ruff==0.17.6
 
-# Type checking
+# Type checking, against the type information core ships (py.typed)
 mypy==2.4.1
-homeassistant-stubs==2026.10.0
 
-# Home Assistant core and the test harness (the harness pins core 2026.10.0)
-pytest-homeassistant-custom-component==0.13.375
+# Home Assistant core and the test harness. pytest-homeassistant is released
+# from core with core's version number and pins homeassistant to that version.
+pytest-homeassistant==2026.12.0
 pytest-cov==7.1.0
 
 # Integration dependency, pinned exactly as core's manifest pins it
