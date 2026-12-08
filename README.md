@@ -70,6 +70,7 @@ When something is not heard, start at
 | [DESIGN.md](DESIGN.md) | Entity model, vocabulary, evidence rules, probing policy, decisions |
 | [RESEARCH.md](RESEARCH.md) | Every fact the design relies on, with its source |
 | [UPSTREAM.md](UPSTREAM.md) | Fork point and the sync procedure against core |
+| [NOTICE.md](NOTICE.md) | Upstream sources, their licences, and the files derived from them |
 | [THREAT-MODEL.md](THREAT-MODEL.md) | Trust boundaries and advisory findings |
 | [unverified.md](unverified.md) | Claims not looked up, with a check for each |
 | [CHANGELOG.md](CHANGELOG.md) | Changes and the list of edits to inherited files |
@@ -87,6 +88,18 @@ When something is not heard, start at
   but cannot kill a wedged thread (see DESIGN.md section 7).
 - The library pin stays at `PyChromecast==14.0.10`, exactly as core pins it,
   so two library versions never resolve in one instance.
+
+## Credits
+
+Based on the Home Assistant core `cast` integration (Apache-2.0) by @emontnemery
+and the Home Assistant Core contributors, forked at core release 2026.9.2
+together with its tests. Cast devices are reached through PyChromecast (MIT),
+which Home Assistant installs as a dependency; this repository contains none of
+its code. This project is licensed under the Apache License 2.0; see LICENSE
+and NOTICE.md, which also ship inside `custom_components/cast/`. The brand
+images show the Cast symbol to identify the devices this integration works
+with; Google Cast is a trademark of Google LLC, and the images are not covered
+by this project's licence.
 
 *This is a community fork and is not affiliated with Google, Nabu Casa, or
 the Open Home Foundation.*

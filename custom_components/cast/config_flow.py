@@ -1,3 +1,7 @@
+# Derived from homeassistant/components/cast/config_flow.py in Home Assistant
+# Core release 2026.9.2 (https://github.com/home-assistant/core), licensed
+# under the Apache License 2.0. This file was modified in this repository; see
+# NOTICE.md.
 """Config flow for Cast."""
 
 from typing import TYPE_CHECKING, Any, override

@@ -13,7 +13,8 @@ force-sort-within-sections = true
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["RET504", "RUF012", "B007", "SIM117"]
-# Upstream file kept verbatim so upstream merges stay clean.
+# Upstream file kept close to core 2026.10.0 (only its provenance header and the
+# position of `import probatio` differ) so upstream merges stay clean.
 "custom_components/cast/home_assistant_cast.py" = ["RUF015"]
 
 [tool.coverage.run]

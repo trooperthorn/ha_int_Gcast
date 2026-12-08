@@ -1,3 +1,7 @@
+# Copied from tests/components/media_player/common.py in Home Assistant Core
+# release 2026.9.2 (https://github.com/home-assistant/core), licensed under the
+# Apache License 2.0. This header is the only change made in this repository;
+# see NOTICE.md.
 """Collection of helper methods.
 
 All containing methods are legacy helpers that should not be used by new
