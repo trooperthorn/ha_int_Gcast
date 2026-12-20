@@ -28,7 +28,7 @@ jobs:
       - name: Install the test harness
         run: pip install -r requirements-dev.txt
       - name: Verify runtime versions
-        run: python -c "from importlib.metadata import version; import sys; print(version('homeassistant'), version('pytest-homeassistant'), sys.version.split()[0]); assert version('homeassistant') == '2026.12.0'; assert version('pytest-homeassistant') == '2026.12.0'; assert sys.version_info >= (3, 14, 2)"
+        run: python -c "from importlib.metadata import version; import sys; print(version('homeassistant'), version('pytest-homeassistant'), sys.version.split()[0]); assert version('homeassistant') == '2026.12.2'; assert version('pytest-homeassistant') == '2026.12.2'; assert sys.version_info >= (3, 14, 2)"
       - name: Lint
         run: ruff check .
       - name: Type check
