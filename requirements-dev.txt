@@ -7,6 +7,8 @@ mypy==2.4.1
 # Home Assistant core and the test harness. pytest-homeassistant is released
 # from core with core's version number and pins homeassistant to that version.
 pytest-homeassistant==2026.12.2
+# habluetooth 10 removed recover_adapter, which the harness patches in every test.
+habluetooth==9.0.0
 pytest-cov==7.1.0
 
 # Integration dependency, pinned exactly as core's manifest pins it
