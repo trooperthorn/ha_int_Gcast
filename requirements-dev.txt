@@ -2,7 +2,7 @@
 ruff==0.17.8
 
 # Type checking, against the type information core ships (py.typed)
-mypy==2.4.1
+mypy==2.5.0
 
 # Home Assistant core and the test harness. pytest-homeassistant is released
 # from core with core's version number and pins homeassistant to that version.
